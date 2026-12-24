@@ -22,11 +22,15 @@ import com.intellij.java.language.psi.PsiMethodCallExpression;
 import com.sixrr.guiceyidea.utils.GuiceUtils;
 import com.sixrr.guiceyidea.utils.MutationUtils;
 import consulo.annotation.component.ExtensionImpl;
+import consulo.codeEditor.Editor;
 import consulo.google.guice.localize.GoogleGuiceLocalize;
 import consulo.language.editor.intention.IntentionMetaData;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
 import consulo.language.util.IncorrectOperationException;
 import consulo.localize.LocalizeValue;
+import consulo.project.Project;
 import jakarta.annotation.Nonnull;
 
 @ExtensionImpl
@@ -55,5 +59,11 @@ public class MoveBindingToClassIntention extends Intention {
 
         assert qualifier != null;
         MutationUtils.replaceExpression(qualifier.getText(), bindingCall);
+    }
+
+    @Override
+    @Nonnull
+    public IntentionPreviewInfo generatePreview(@Nonnull Project project, @Nonnull Editor editor, @Nonnull PsiFile psiFile) {
+        return IntentionPreviewInfo.EMPTY;
     }
 }

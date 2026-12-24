@@ -29,6 +29,7 @@ import jakarta.annotation.Nullable;
 
 public abstract class Intention implements IntentionAction
 {
+	@SafeFieldForPreview
 	private final PsiElementPredicate predicate;
 
 	protected Intention()
